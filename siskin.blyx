@@ -1,0 +1,46 @@
+use cashladder;
+use floorbreach;
+
+fn siskin_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn siskin_integers(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= -9007199254740991.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn siskin_compute(opening: f64, flows: vector, reserve: f64) -> vector {
+    let ladder = cashladder_balance(opening, flows);
+    let risk = floorbreach_trace(opening, flows, reserve);
+    if len(ladder) == 0 || len(risk) == 0 {
+        return [];
+    }
+    [at(ladder, 0), at(ladder, 1), at(risk, 0), at(risk, 1), at(risk, 2)]
+}
+
+// Inspect a cash-flow schedule for shortfalls that disappear by the closing date.
+// Returns [closing balance, low-water balance, first deficient period, deficient periods, period-end funding gap]. Flows must be in date order.
+pub fn siskin_project(opening: f64, flows: vector, reserve: f64) -> vector {
+    if !(opening >= -9007199254740991.0 && opening <= 9007199254740991.0 && opening % 1.0 == 0.0) { return []; }
+    if !siskin_integers(flows) { return []; }
+    if !(reserve >= -9007199254740991.0 && reserve <= 9007199254740991.0 && reserve % 1.0 == 0.0) { return []; }
+    let result = siskin_compute(opening, flows, reserve);
+    if !siskin_finite(result) { return []; }
+    result
+}
