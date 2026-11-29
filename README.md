@@ -6,6 +6,9 @@ Inspect a cash-flow schedule for shortfalls that disappear by the closing date. 
 
 A positive closing balance can conceal a mid-period reserve breach. Replay the signed flows in order. [GnuCash, cash flow reporting](https://www.gnucash.org/docs/v5/C/gnucash-manual/report-classes.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-siskin](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-siskin.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-siskin)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-siskin** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-siskin-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/siskin#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-siskin-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-siskin-starter-0.1.0.zip)
