@@ -1,0 +1,3 @@
+trace_id	reserve	flows	opening
+request-42	10.0	-15,-10,30	20.0
+request-42	10.0	[]	10.0
